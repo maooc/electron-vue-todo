@@ -55,11 +55,14 @@ export const useTodoStore = defineStore('todo', () => {
       createdAt: new Date().toISOString()
     }
     tasks.value.push(newTask)
+    saveTasks()
   }
 
   function deleteTask(id) {
     const index = tasks.value.findIndex(t => t.id === id)
     if (index !== -1) {
+      tasks.value.splice(index, 1)
+      saveTasks()
     }
   }
 
@@ -72,6 +75,7 @@ export const useTodoStore = defineStore('todo', () => {
   }
 
   function setCategory(category) {
+    currentCategory.value = category
   }
 
   function addCategory(name) {
